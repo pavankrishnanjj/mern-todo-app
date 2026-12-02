@@ -2,7 +2,7 @@ import "dotenv/config";
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
-import todoRoutes from "./routes/todos.js";   // ⬅️ NEW
+import todoRoutes from "./routes/todos.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -14,7 +14,7 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-app.use("/api/todos", todoRoutes);   // ⬅️ NEW
+app.use("/api/todos", todoRoutes);
 
 mongoose
   .connect(process.env.MONGO_URI)

@@ -1,6 +1,9 @@
 import "./App.css";
 import { useState, useEffect } from "react";
 
+// Locally: "/api/todos" (Vite proxy). Online: the Render backend URL from .env.production
+const API = (import.meta.env.VITE_API_URL || "") + "/api/todos";
+
 function App() {
   const [todos, setTodos] = useState([]);
   const [text, setText] = useState("");
@@ -11,7 +14,7 @@ function App() {
 
   // Load todos when the page opens
   useEffect(() => {
-    fetch("/api/todos")
+    fetch(API)
       .then((res) => res.json())
       .then((data) => {
         setTodos(data);
@@ -25,7 +28,7 @@ function App() {
     e.preventDefault();
     if (text.trim() === "") return;
 
-    fetch("/api/todos", {
+    fetch(API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text: text }),
@@ -39,7 +42,7 @@ function App() {
 
   // Tick / untick a todo
   function handleToggle(todo) {
-    fetch(`/api/todos/${todo._id}`, {
+    fetch(`${API}/${todo._id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ completed: !todo.completed }),
@@ -52,7 +55,7 @@ function App() {
 
   // Delete a todo
   function handleDelete(id) {
-    fetch(`/api/todos/${id}`, { method: "DELETE" }).then(() => {
+    fetch(`${API}/${id}`, { method: "DELETE" }).then(() => {
       setTodos(todos.filter((t) => t._id !== id));
     });
   }
@@ -71,7 +74,7 @@ function App() {
       return;
     }
 
-    fetch(`/api/todos/${id}`, {
+    fetch(`${API}/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text: newText }),
@@ -88,7 +91,7 @@ function App() {
     const completed = todos.filter((t) => t.completed);
 
     Promise.all(
-      completed.map((t) => fetch(`/api/todos/${t._id}`, { method: "DELETE" }))
+      completed.map((t) => fetch(`${API}/${t._id}`, { method: "DELETE" }))
     ).then(() => {
       setTodos(todos.filter((t) => !t.completed));
     });
