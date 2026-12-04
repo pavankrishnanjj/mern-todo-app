@@ -1,0 +1,29 @@
+services:
+  server:
+    build: .
+    ports:
+      - 5000:5000
+    env_file:
+      - .env
+    environment:
+      MONGO_URI: mongodb://mongodb:27017/todoapp
+    depends_on:
+      - mongodb
+
+  client:
+    build: ../client
+    ports:
+      - 3000:80
+    depends_on:
+      - server
+
+  mongodb:
+    image: mongo
+    ports:
+      - 27017:27017
+    volumes:
+      - mongodb_data:/data/db
+
+volumes:
+  mongodb_data:
+    external: true
